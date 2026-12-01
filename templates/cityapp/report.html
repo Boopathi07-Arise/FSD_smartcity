@@ -1,0 +1,22 @@
+{% extends "cityapp/base.html" %}
+{% block title %}SmartCity | Report an Issue{% endblock %}
+{% block content %}
+<main>
+    <section>
+        <div class="title">
+            <h1>Report a City Issue</h1>
+            <p>Help improve your city.</p>
+        </div>
+        <form class="report" method="post">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            {% for field in form %}
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+            {% endfor %}
+            <button class="btn" type="submit">Submit Report</button>
+        </form>
+    </section>
+</main>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "cityapp/base.html" %}
+{% block title %}SmartCity | Delete Report{% endblock %}
+{% block content %}
+<main>
+    <section class="account">
+        <h1>Delete report?</h1>
+        <p>Delete the {{ report.get_category_display }} report at {{ report.location }}?</p>
+        <form method="post">
+            {% csrf_token %}
+            <button class="btn" type="submit">Delete report</button>
+        </form>
+        <p><a href="{% url 'manage_reports' %}">Cancel</a></p>
+    </section>
+</main>
+{% endblock %}

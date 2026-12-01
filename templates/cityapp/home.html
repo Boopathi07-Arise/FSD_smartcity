@@ -1,0 +1,10 @@
+{% extends "cityapp/base.html" %}
+{% block title %}SmartCity | Home{% endblock %}
+{% block content %}
+<main class="hero">
+    <h1>Building a Smarter City</h1>
+    <p>Connecting citizens with smart city services.</p>
+    <a href="{% url 'report' %}" class="btn">Report an Issue</a>
+    <p>City staff? <a class="btn" href="{% url 'manage_reports' %}">Sign in to manage reports</a></p>
+</main>
+{% endblock %}

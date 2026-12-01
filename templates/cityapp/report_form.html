@@ -1,0 +1,22 @@
+{% extends "cityapp/base.html" %}
+{% block title %}SmartCity | {% if report %}Edit{% else %}Create{% endif %} Report{% endblock %}
+{% block content %}
+<main>
+    <section>
+        <div class="title">
+            <h1>{% if report %}Edit report{% else %}Create report{% endif %}</h1>
+        </div>
+        <form class="report" method="post">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            {% for field in form %}
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+            {% endfor %}
+            <button class="btn" type="submit">Save report</button>
+            <p><a href="{% url 'manage_reports' %}">Cancel</a></p>
+        </form>
+    </section>
+</main>
+{% endblock %}

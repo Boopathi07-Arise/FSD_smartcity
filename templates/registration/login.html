@@ -1,0 +1,31 @@
+{% extends "cityapp/base.html" %}
+{% block title %}SmartCity | Log in{% endblock %}
+{% block content %}
+<main>
+    <section class="account">
+        <div class="account-card">
+            <p class="account-eyebrow">YOUR CITY, CLOSER</p>
+            <h1>Log in</h1>
+            <p class="account-intro">Welcome back. Sign in to open your SmartCity dashboard.</p>
+            {% if form.non_field_errors %}
+                <div class="field-error" role="alert">
+                    {% for error in form.non_field_errors %}{{ error }}{% endfor %}
+                </div>
+            {% endif %}
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ next }}">
+                {% for field in form %}
+                    <div class="form-field">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% for error in field.errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}
+                    </div>
+                {% endfor %}
+                <button class="btn account-submit" type="submit">Log in</button>
+            </form>
+            <p class="account-switch">New to SmartCity? <a href="{% url 'signup' %}">Create an account</a></p>
+        </div>
+    </section>
+</main>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "cityapp/base.html" %}
+{% block title %}SmartCity | Manage Reports{% endblock %}
+{% block content %}
+<main>
+    <section>
+        <div class="title">
+            <h1>Manage city reports</h1>
+            <p>Create, review, update, or delete submitted reports.</p>
+            <a class="btn" href="{% url 'create_report' %}">Create report</a>
+        </div>
+        {% if reports %}
+            <div class="services">
+                {% for report in reports.object_list %}
+                    <article class="card">
+                        <h2>{{ report.get_category_display }}</h2>
+                        <p><strong>{{ report.name }}</strong> — {{ report.location }}</p>
+                        <p>{{ report.description }}</p>
+                        <small>Submitted {{ report.created_at|date:"M j, Y" }}</small>
+                        <p>
+                            <a href="{% url 'edit_report' report.pk %}">Edit</a>
+                            <a href="{% url 'delete_report' report.pk %}">Delete</a>
+                        </p>
+                    </article>
+                {% endfor %}
+            </div>
+            <p class="pagination-summary">Showing {{ reports.start_index }}–{{ reports.end_index }} of {{ reports.paginator.count }} reports.</p>
+            {% if reports.has_other_pages %}
+                <nav class="pagination" aria-label="Report pages">
+                    {% if reports.has_previous %}
+                        <a href="?page={{ reports.previous_page_number }}">Previous</a>
+                    {% endif %}
+                    <span>Page {{ reports.number }} of {{ reports.paginator.num_pages }}</span>
+                    {% if reports.has_next %}
+                        <a href="?page={{ reports.next_page_number }}">Next</a>
+                    {% endif %}
+                </nav>
+            {% endif %}
+        {% else %}
+            <p>No reports yet. Create the first report above.</p>
+        {% endif %}
+    </section>
+</main>
+{% endblock %}

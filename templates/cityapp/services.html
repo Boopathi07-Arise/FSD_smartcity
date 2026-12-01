@@ -1,0 +1,36 @@
+{% extends "cityapp/base.html" %}
+{% block title %}SmartCity | Services{% endblock %}
+{% block content %}
+<main>
+    <section>
+        <div class="title">
+            <h1>City Services</h1>
+            <p>Access essential city services.</p>
+        </div>
+        <div class="services">
+            {% for service in services %}
+                <article class="card">
+                    <div class="icon">{{ service.icon }}</div>
+                    <h3>{{ service.name }}</h3>
+                    <p>{{ service.description }}</p>
+                </article>
+            {% endfor %}
+        </div>
+        <p class="pagination-summary">
+            Showing {{ services.start_index }}–{{ services.end_index }} of
+            {{ services.paginator.count }} services.
+        </p>
+        {% if services.has_other_pages %}
+            <nav class="pagination" aria-label="Service pages">
+                {% if services.has_previous %}
+                    <a href="?page={{ services.previous_page_number }}">Previous</a>
+                {% endif %}
+                <span>Page {{ services.number }} of {{ services.paginator.num_pages }}</span>
+                {% if services.has_next %}
+                    <a href="?page={{ services.next_page_number }}">Next</a>
+                {% endif %}
+            </nav>
+        {% endif %}
+    </section>
+</main>
+{% endblock %}

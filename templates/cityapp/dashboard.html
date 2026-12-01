@@ -1,0 +1,34 @@
+{% extends "cityapp/base.html" %}
+{% block title %}SmartCity | Dashboard{% endblock %}
+{% block content %}
+<main>
+    <section>
+        <div class="title">
+            <h1>Your dashboard</h1>
+            <p>Welcome, {{ user.get_username }}.</p>
+            {% if user.profile.image %}
+                <img class="profile-avatar" src="{{ user.profile.image.url }}" alt="Profile image for {{ user.get_username }}">
+            {% endif %}
+            <p><a class="btn" href="{% url 'profile' %}">Manage profile image</a></p>
+        </div>
+        {% if user.is_staff %}
+            <p><a class="btn" href="{% url 'manage_reports' %}">Manage all reports</a></p>
+        {% endif %}
+        <h2>Recent city reports</h2>
+        {% if reports %}
+            <div class="services">
+                {% for report in reports %}
+                    <article class="card">
+                        <h3>{{ report.get_category_display }}</h3>
+                        <p>{{ report.location }}</p>
+                        <p>{{ report.description }}</p>
+                        <small>Submitted by {{ report.name }} on {{ report.created_at|date:"M j, Y" }}</small>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>No reports have been submitted yet.</p>
+        {% endif %}
+    </section>
+</main>
+{% endblock %}

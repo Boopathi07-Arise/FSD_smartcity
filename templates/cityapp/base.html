@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}SmartCity{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'smartcity/style.css' %}">
+</head>
+<body>
+<nav class="site-nav">
+    <h2><a href="{% url 'home' %}">SmartCity</a></h2>
+    <div class="nav-links">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'services' %}">Services</a>
+        <a href="{% url 'report' %}">Report Issue</a>
+        <a href="{% url 'contact' %}">Contact</a>
+        {% if user.is_authenticated %}
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'profile' %}">Profile</a>
+            {% if user.is_staff %}
+                <a href="{% url 'manage_reports' %}">Manage Reports</a>
+                <a href="{% url 'admin:index' %}">Administration</a>
+            {% else %}
+                <a href="{% url 'manage_reports' %}">Staff sign in</a>
+            {% endif %}
+            <form class="nav-logout" action="{% url 'logout' %}" method="post">
+                {% csrf_token %}
+                <button class="btn" type="submit">Log out</button>
+            </form>
+        {% else %}
+            <div class="nav-auth">
+                <a class="nav-login" href="{% url 'login' %}">Log in</a>
+                <a class="nav-signup" href="{% url 'signup' %}">Create account</a>
+                <a class="nav-login" href="{% url 'manage_reports' %}">Staff sign in</a>
+            </div>
+        {% endif %}
+    </div>
+</nav>
+
+{% if messages %}
+    {% for message in messages %}
+        <p class="notice" role="status">{{ message }}</p>
+    {% endfor %}
+{% endif %}
+
+{% block content %}{% endblock %}
+
+<footer>© 2026 SmartCity Management System</footer>
+</body>
+</html>
